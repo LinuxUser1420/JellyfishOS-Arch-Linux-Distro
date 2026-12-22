@@ -12,7 +12,7 @@ jobs:
       - name: Build
         run: |
           unzip -q JellyfishOS.zip
-          docker run --rm --privileged -v "$PWD/JellyfishOS:/src" -w /src archlinux bash -c "pacman -Syu --noconfirm && bash build.sh"
+          docker run --rm --privileged -v "$PWD/JellyfishOS:/src" -w /src archlinux bash -c "pacman -Syu --noconfirm grub && bash build.sh"
       - uses: actions/upload-artifact@v4
         with:
           name: jellyfishos-iso
